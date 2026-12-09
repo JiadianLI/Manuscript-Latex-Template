@@ -164,7 +164,7 @@ def bibliography(old, new, databases):
             versions[i].append(r"\NativeReference{" + token + "}")
     support = [r"\providecommand{\bysame}{\rule[.5ex]{2em}{.3pt}}",
                r"\providecommand{\harvardand}{and}",
-               r"\newcommand{\NativeReference}[1]{\csname nativebib#1\endcsname}"]
+               r"\newcommand{\NativeReference}[1]{{\rmfamily\csname nativebib#1\endcsname}}"]
     for token,payload in definitions.items():
         support.append(r"\expandafter\def\csname nativebib"+token+r"\endcsname{"+payload+"}")
     bodies = [r"\begin{thebibliography}{xxx}"+"\n\n"+"\n\n".join(lines)+"\n"+r"\end{thebibliography}" for lines in versions]
@@ -362,7 +362,7 @@ def native(old, new, dest, engine_old, engine_new):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--old",type=Path,default=HERE/"01_inputs/last submission.zip")
-    parser.add_argument("--new",type=Path,default=ROOT)
+    parser.add_argument("--new",type=Path,default=ROOT / "Manuscript")
     parser.add_argument("--output",type=Path,default=HERE/"02_native")
     for side in ("old","new"):
         parser.add_argument("--engine-"+side,choices=("pdflatex","xelatex","lualatex"))
@@ -374,4 +374,3 @@ def main():
 
 if __name__=="__main__":
     main()
-

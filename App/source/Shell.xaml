@@ -1,0 +1,88 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Manuscript Desk" Width="1100" Height="840" MinWidth="790" MinHeight="520"
+        WindowStartupLocation="CenterScreen" Background="#F9F8F4" FontFamily="Segoe UI, Microsoft YaHei UI"
+        TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="13,8"/><Setter Property="Margin" Value="0,0,8,4"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="MinHeight" Value="32"/>
+      <Setter Property="Background" Value="#FFFFFF"/><Setter Property="Foreground" Value="#233F37"/>
+      <Setter Property="BorderBrush" Value="#B9C6BD"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FontSize" Value="13"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                  BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" CornerRadius="4">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                              VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="frame" Property="Opacity" Value=".82"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="frame" Property="Opacity" Value=".68"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="frame" Property="Opacity" Value=".48"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="frame" Property="BorderBrush" Value="#CC983E"/><Setter TargetName="frame" Property="BorderThickness" Value="2"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid Background="#F9F8F4">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="202"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Background="#193D35"><Grid Margin="17,32,17,20">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <StackPanel>
+        <Viewbox Height="32" Width="37" HorizontalAlignment="Left" Margin="7,0,0,17">
+          <Canvas Height="32" Width="37">
+            <Path Fill="Transparent" Stroke="#E0E9D9" StrokeThickness="1.8" Data="M 2,6 Q 10,3 18,8 L 18,28 Q 10,23 2,26 Z M 18,8 Q 26,3 35,6 L 35,26 Q 26,23 18,28 Z"/>
+            <Path Stroke="#D9BC78" StrokeThickness="1.7" Data="M 7,11 L 13,12 M 7,16 L 13,17 M 23,12 L 30,10 M 23,17 L 30,15"/>
+          </Canvas>
+        </Viewbox>
+        <TextBlock Foreground="#FFFDF6" FontFamily="Georgia" FontSize="20" Text="Manuscript Desk" Margin="6,0,0,28"/>
+        <Border Background="#426057" Height="1" Margin="6,0,5,22"/>
+        <StackPanel x:Name="Nav"/>
+      </StackPanel>
+      <StackPanel Grid.Row="2"><Border Background="#426057" Height="1" Margin="6,0,5,15"/>
+        <StackPanel x:Name="Languages" Orientation="Horizontal" Margin="5,0,0,0"/>
+      </StackPanel>
+    </Grid></Border>
+    <Grid Grid.Column="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition x:Name="ManuscriptCol" Width="*"/>
+        <ColumnDefinition x:Name="SplitterCol" Width="0"/>
+        <ColumnDefinition x:Name="PdfCol" Width="0"/>
+      </Grid.ColumnDefinitions>
+      <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel x:Name="Page" Margin="32,27,32,30" MaxWidth="1060"/>
+      </ScrollViewer>
+      <GridSplitter x:Name="PdfSplitter" Grid.Column="1" Visibility="Collapsed" HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch" ResizeBehavior="PreviousAndNext" ResizeDirection="Columns"
+                    Background="#CBD5CC" Focusable="True" KeyboardIncrement="12"/>
+      <Grid x:Name="PdfPane" Grid.Column="2" Visibility="Collapsed" Background="#E5E8E2">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Background="#F1F2EB" BorderBrush="#CBD5CC" BorderThickness="0,0,0,1" Padding="14,15,10,8">
+          <StackPanel>
+            <DockPanel Margin="0,0,0,6">
+              <Button x:Name="PdfClose" DockPanel.Dock="Right" Content="×" Padding="8,0" FontSize="18" MinHeight="24" Margin="0" />
+              <TextBlock x:Name="PdfHeading" VerticalAlignment="Center" Foreground="#244839" FontSize="17" FontWeight="SemiBold" />
+            </DockPanel>
+            <WrapPanel x:Name="PdfToolbar"/>
+          </StackPanel>
+        </Border>
+        <Grid Grid.Row="1">
+          <ScrollViewer x:Name="PdfScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                        CanContentScroll="False" PanningMode="Both">
+            <Border x:Name="PdfPaper" Visibility="Hidden" HorizontalAlignment="Center" VerticalAlignment="Top"
+                    Margin="12" Background="White" BorderBrush="#CED4CB" BorderThickness="1">
+              <Image x:Name="PdfImage" Stretch="Uniform" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+            </Border>
+          </ScrollViewer>
+          <TextBlock x:Name="PdfNotice" Foreground="#395348" Background="#F1F2EB" Margin="12" Padding="8"
+                     HorizontalAlignment="Center" VerticalAlignment="Top" TextWrapping="Wrap" Visibility="Collapsed"/>
+        </Grid>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>

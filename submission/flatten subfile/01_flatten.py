@@ -160,6 +160,12 @@ def flatten(main, output):
         raise ValueError("Choose a separate output folder, not the source directory or one of its parents.")
     project = Manuscript(main)
     body = project.expand(main)
+    # Preserve the author's compiler choice in standalone LaTeX/Overleaf exports.
+    # Include these files in the generated manifest so another CLI run can replace the bundle.
+    for filename in ("latexmkrc", ".latexmkrc"):
+        config = main.parent / filename
+        if config.is_file():
+            project.copy_as(config)
     if any(file.is_relative_to(output) for file in project.assets):
         raise ValueError("The destination contains source assets. Choose a new output folder.")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -203,7 +209,7 @@ def main_cli():
     parser.add_argument("--output", type=Path, default=here/"02_flattened", help="Folder for the submission files")
     args = parser.parse_args()
     if args.main is None:
-        choices = [p for p in here.parents[1].glob("*.tex")
+        choices = [p for p in (here.parents[1] / "Manuscript").glob("*.tex")
                    if re.search(r"(?m)^\s*\\documentclass\b", p.read_text(encoding="utf-8-sig"))]
         if len(choices) != 1:
             parser.error("Could not identify one root manuscript. Supply --main with its .tex path.")

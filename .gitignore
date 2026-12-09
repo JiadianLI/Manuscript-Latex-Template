@@ -1,0 +1,3 @@
+# Per-author path overrides and journal tracking tokens.
+/App/local/
+/submission/check/tracking.local.txt*
