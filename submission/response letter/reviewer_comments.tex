@@ -1,0 +1,46 @@
+% Start each reviewer comment on a new page. The first also anchors the topic.
+\clearpage
+\target{0}{specific}{Responses and Revisions to Specific Comments}
+\target{1}{group1}{Comment 1: Measuring waiting time}
+\reviewcomment{2}{1.1}{Comment 1.1: Start of a wait}{Does the clock start when the shuttle is due, or when the passenger reaches the stop? A reader trying to reproduce the means in Table 1 would get different answers from those definitions.}
+\response{A wait starts at the painted entrance line and ends at boarding. Scheduled departure times do not enter the calculation. Section 2.2 now identifies both events. The diary example in Appendix A gives their timestamps for one passenger.}
+\begin{revisions}
+  \excerpt{\loc{Measuring a completed wait}{Section 2.2}{Section 2.2}}{%
+    \deleted{We measured how long passengers waited for the shuttle.}
+    \added{A wait starts when a passenger crosses the painted stop entrance line and ends when the passenger boards.}
+    \context{We record both times to the nearest minute.}}
+\end{revisions}
+
+\clearpage
+\reviewcomment{2}{1.2}{Comment 1.2: Incomplete waits}{The reported means seem to use fewer observations than the field diary. How many people left before boarding, and how did you handle their waiting times?}
+\response{Three of the 30 arrivals left before boarding. The diary records their arrivals and exits but cannot tell us when they would have boarded. We report the 27 completed waits separately and give the counts for each stop below.}
+\begin{revisions}
+  \excerpt{\loc{Recorded waits}{Section 3}{Section 3}}{%
+    \context{Table 2} \deleted{reports how many passengers boarded at each stop.}
+    \added{accounts for all 30 arrivals. Two people at Lantern Bend and one at Clover Gate left before boarding. Their waits do not enter the reported means.}}
+  \excerpt{\loc{Diary totals}{Table 2}{Table 2}}{%
+    {\centering
+      \begin{tabular}{@{}lrrr@{}}\toprule
+        Stop & Arrived & Boarded & Left\\\midrule
+        Lantern Bend & 16 & 14 & 2\\
+        Clover Gate  & 14 & 13 & 1\\\midrule
+        Both stops & 30 & 27 & 3\\\bottomrule
+      \end{tabular}\par}
+    \smallskip\context{Revised Table 2. Passenger records across both mornings.}}
+\end{revisions}
+
+\clearpage
+\reviewcomment{1}{2}{Comment 2: Interpreting the comparison}{Can the two morning sessions establish that the timetable change shortened waits? Other conditions may also have changed between sessions.}
+\response{We agree that the two sessions support a descriptive comparison. We have replaced the causal claim and given the calendar difference that most directly qualifies the comparison.}
+\begin{revisions}
+  \excerpt{\loc{Interpretation}{Section 4}{Section 4}}{%
+    \deleted{The shorter wait suggests that the revised timetable improved service at Lantern Bend.}
+    \added{The second morning at Lantern Bend coincided with a school break. Passengers may have arrived at different times because school was out. With one morning under each timetable, the two-minute difference cannot isolate the effect of moving the departure.}
+    \context{Observations across several weeks of the same school term would allow a closer comparison.}}
+\end{revisions}
+
+\bigskip
+{\centering\includegraphics[width=.76\linewidth]{waits.pdf}\par
+ \smallskip\small Figure 2. Distribution of completed waits by stop and morning\par}
+\smallskip
+{\small\context{The figure is reproduced from the manuscript for comparison. Each dot represents one passenger. Stacked dots indicate the same wait in minutes.}\par}

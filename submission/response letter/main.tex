@@ -1,0 +1,88 @@
+% !TEX program = pdflatex
+% Compile this file twice. Edit the four fields below and the content files.
+\documentclass[11pt,letterpaper]{article}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec,xeCJK}
+  \setmainfont{texgyreschola-regular.otf}[BoldFont=texgyreschola-bold.otf,
+    ItalicFont=texgyreschola-italic.otf,BoldItalicFont=texgyreschola-bolditalic.otf]
+  \setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=.17]{FandolKai-Regular.otf}
+  \setCJKsansfont[AutoFakeBold=2,AutoFakeSlant=.17]{FandolKai-Regular.otf}
+  \setCJKmonofont[AutoFakeBold=2,AutoFakeSlant=.17]{FandolKai-Regular.otf}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{tgschola}
+\fi
+\usepackage[letterpaper,left=.72in,right=.72in,top=.66in,bottom=.72in,footskip=.37in]{geometry}
+\usepackage{xcolor,microtype,needspace,booktabs,graphicx}
+\usepackage[normalem]{ulem}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage[hidelinks,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\usepackage{bookmark}
+
+\newcommand{\ManuscriptTitle}{Field Notes from the Alder Valley}
+\newcommand{\ManuscriptAuthors}{Mira Lark and Rowan Vale}
+\newcommand{\ManuscriptID}{AVN-DEMO-014}
+\newcommand{\RevisionDate}{18 May 2031}
+
+\hypersetup{pdftitle={Response Letter -- \ManuscriptTitle},
+  pdfauthor={\ManuscriptAuthors},pdfsubject={Fictional template example}}
+\definecolor{replygreen}{HTML}{277447}
+\definecolor{editgreen}{HTML}{103E25}
+\definecolor{surrounding}{HTML}{707070}
+\definecolor{commentgray}{HTML}{EEEEEC}
+\definecolor{contentsblue}{HTML}{17365D}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.08}
+\frenchspacing
+\raggedbottom
+
+% Each target supplies a PDF bookmark, a contents link and a page reference.
+\newcommand{\target}[3]{%
+  \hypertarget{jump:#2}{}\bookmark[level=#1,dest=jump:#2]{#3}\label{page:#2}}
+\newcommand{\tocline}[3]{%
+  {\par\smallskip\raggedright\leftskip=#1\relax\noindent
+   \hyperlink{jump:#2}{\textcolor{contentsblue}{%
+     #3\nobreak\hspace{.3em}\dotfill\nobreak\hspace{.25em}\pageref*{page:#2}}}\par}}
+\newcommand{\frontfield}[2]{%
+  \noindent\makebox[11.2em][l]{\bfseries #1:}%
+  \parbox[t]{\dimexpr\linewidth-11.2em\relax}{\raggedright #2}\par\vspace{4pt}}
+
+\newcommand{\reviewcomment}[4]{%
+  \target{#1}{#2}{#3}%
+  \begin{tcolorbox}[breakable,sharp corners,boxrule=0pt,colback=commentgray,
+    colframe=commentgray,left=9pt,right=9pt,top=6pt,bottom=6pt,boxsep=0pt,
+    before skip=0pt,after skip=0pt]
+  \textbf{Comment #2:}\enspace\textquotedblleft{}#4\textquotedblright{}\end{tcolorbox}}
+\newcommand{\response}[1]{%
+  \par\addvspace{.6\baselineskip}{\color{replygreen}\textbf{Response:}\enspace #1\par}}
+\newcommand{\added}[1]{{\color{editgreen}\uline{#1}}}
+\newcommand{\doublemark}{%
+  \bgroup\markoverwith{\rlap{\rule[.48ex]{2pt}{.4pt}}\rule[-.47ex]{2pt}{.4pt}}\ULon}
+\newcommand{\deleted}[1]{{\color{black}\doublemark{#1}}}
+\newcommand{\context}[1]{{\color{surrounding}#1}}
+% For a paginated submission, use e.g. \loc{Table 2}{p.~5}{p.~6}.
+\newcommand{\loc}[3]{#1\enspace(#2 \(\rightarrow\) {\color{editgreen}\bfseries #3})}
+\newif\iffirstexcerpt
+\newenvironment{revisions}{%
+  \par\Needspace{4\baselineskip}\addvspace{.7\baselineskip}%
+  \textbf{Revision(s):}\par\nobreak\vspace{4pt}\firstexcerpttrue}{\par}
+\newcommand{\excerpt}[2]{%
+  \par\nointerlineskip
+  \iffirstexcerpt\def\edge{.8pt}\else\def\edge{0pt}\fi
+  \begin{tcolorbox}[breakable,sharp corners,boxrule=.8pt,toprule=\edge,
+    colframe=black!52,colback=white,boxsep=0pt,left=9pt,right=9pt,top=7pt,bottom=6pt,
+    before={\par\nointerlineskip},after={\par\nointerlineskip}]
+  \small\raggedright #1\par\nobreak\vspace{3pt}\nobreak #2\par
+  \end{tcolorbox}\firstexcerptfalse}
+
+\begin{document}
+\input{cover}
+\clearpage
+\pagenumbering{arabic}
+\input{overall_response}
+\input{reviewer_comments}
+\input{additional_revisions}
+\end{document}
